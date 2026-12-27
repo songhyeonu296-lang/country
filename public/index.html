@@ -1,0 +1,683 @@
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Blade Cup • 국가 대항전</title>
+<style>
+*{box-sizing:border-box}body{background:radial-gradient(ellipse at 45% 20%,#ffffff,transparent 65%),#e4effb;color:#142d4b;font:14px Arial,'Malgun Gothic',sans-serif;margin:0}main{max-width:1140px;margin:auto;padding:0 16px}header,footer,.row,.rank{display:flex;align-items:center;justify-content:space-between;gap:8px}header{height:76px}strong{font:italic 1000 25px Arial;letter-spacing:-1px}em,b{color:#006c58}small,label{color:#435c77;font-size:12px}section{display:grid;grid-template-columns:235px minmax(0,1fr) 222px;gap:18px}aside,article{background:#fffffff5;border:1px solid #cdddec;border-radius:17px;padding:17px}article{padding:12px;align-self:start}button,select{font:inherit;font-weight:bold;color:inherit;border:1px solid #b9cfe5;background:#f1f6fd;padding:10px;border-radius:9px;cursor:pointer}button:hover,select:hover{border-color:#00846b}button:disabled,select:disabled{opacity:.55;cursor:default}h3{margin:0 0 16px;font-size:16px}select{width:100%;margin:8px 0 10px}p{line-height:1.6;color:#364f6d;font-size:13px;margin:6px 0 12px}.card{border-top:1px solid #d8e5f2;padding:16px 0 6px}.rank{height:34px;border-top:1px solid #dce6f2;font-size:13px}.rank span{flex:1}.rank i{width:19px;color:#506682;font:12px monospace}.rank canvas,.name canvas{border-radius:50%;width:21px;height:21px}.rank b{text-align:right;width:22px}.name{display:flex;align-items:center;gap:6px;font-weight:bold;font-size:16px}.name span{margin-left:auto;font: bold 17px monospace}.team{width:44%}.bar{margin:7px 0 4px;height:9px;border-radius:3px;overflow:hidden;background:#dce7f2}.bar div{height:100%;background:var(--c);transition:width .12s}.hud{padding:3px 3px 11px}#field{display:block;width:100%;border-radius:12px;background:radial-gradient(#f9fdff,#d5e8fb);border:1px solid #aac8e5}footer{margin-top:12px}#play{background:#74f5ca;color:#082920;flex:1;border:0;font-size:16px}#feed{height:90px;overflow:hidden;font-size:12px;line-height:22px;color:#435976}#feed div:first-child{color:#142d4b}#clock{font:700 16px monospace}input{accent-color:#00785f}#right button{width:100%;font-size:12px;margin-top:10px}#right small{display:block;margin-bottom:8px}#foot{padding:12px;text-align:center;color:#495f79;font-size:12px}
+@media(max-width:900px){section{grid-template-columns:210px 1fr}#right{grid-column:1/-1}#ranks{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}}
+@media(max-width:660px){section{display:flex;flex-direction:column;gap:10px}article{width:100%;order:-1}main{padding:0 8px}header{height:58px}strong{font-size:20px}.name{font-size:13px}.name span{font-size:14px}.team{width:42%}#clock{font-size:13px}article{padding:8px}#cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}.rank{gap:4px;font-size:12px}footer button{padding:9px 6px}#right{padding:12px}#ranks{gap:0 10px}}
+#showStats,.active{background:#76f6ce;color:#092337}dialog{width:min(630px,96vw);max-height:90dvh;color:#142d4b;background:#f8fbff;border:1px solid #c8ddf0;border-radius:18px;padding:18px}dialog::backdrop{background:#233f6366}dialog h3{margin:8px 0}#tabs{display:flex;gap:5px;margin:14px 0}#tabs button{flex:1}#sorter{width:auto}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0}.metrics div,.duel{background:#e8f3ff;padding:14px;border-radius:10px}.metrics strong{display:block;margin-top:7px;font:700 22px Arial}.line,.match{display:grid;grid-template-columns:1.4fr .7fr .7fr 1.3fr 1fr;align-items:center;width:100%;padding:9px 5px;text-align:center;background:transparent;border:0;border-bottom:1px solid #d6e2ef;border-radius:0;font-size:13px}.line:hover,.match:hover{background:#e3f2ff}.line span:first-child{text-align:left}.line b{background:linear-gradient(90deg,#bdeedc var(--win),#e6eef8 0);padding:4px;border-radius:4px}.labels{color:#415979;font-size:12px}.match{grid-template-columns:.75fr 1fr 1fr 1fr .85fr}.winner,.good{color:#006c58}.bad{color:#a3312b}.tie{color:#435a73}.badge{display:inline-block;padding:5px;background:#e4edf7;margin:2px;border-radius:5px}.duel{text-align:center;margin:7px 0 22px}.split{height:9px;border-radius:8px;margin-bottom:12px}#saveNote{display:block;margin-top:14px}#legacy{font-size:12px}header small{margin-right:auto}
+@media(max-width:660px){header small{display:none}dialog{padding:11px}.line,.match,.labels,.match small{font-size:11px}.metrics div{padding:9px 5px}.metrics small{font-size:11px}#tabs button{padding:9px 3px;font-size:13px}}
+#openMulti{color:#14579f;border-color:#92bde7}#multi{width:min(96vw,1260px);max-width:96vw;padding:16px;max-height:96dvh}#multi::backdrop{background:#284c7066}
+#tools,#courts{display:grid;gap:10px}#tools{grid-template-columns:2fr 1fr 1fr 1.3fr;margin:12px 0;position:sticky;top:-16px;background:#f8fbff;padding:7px 0;z-index:1}#tools select{margin:0}#mplay{background:#006c58;color:#082820}#courts{grid-template-columns:repeat(4,minmax(0,1fr));max-width:calc(155dvh - 420px);margin:auto}#courts.size2,#courts.size4{grid-template-columns:repeat(2,minmax(0,1fr));max-width:max(500px,calc(87dvh - 165px))}#courts.size2{max-width:min(1040px,145dvh)}.court{background:#ffffff;padding:8px;border-radius:12px;border:1px solid #c9dced;min-width:0}.court canvas{display:block;width:100%;background:radial-gradient(#f9fdff,#d5e8fb);border-radius:7px;margin:4px 0}.score,.meters{display:flex;justify-content:space-between;align-items:center;font-weight:bold;font-size:13px}.score span:first-child{color:#105abd}.score span:last-child{color:#ab4200}.meters i{width:48%;height:4px;background:#105abd;transform-origin:left;margin-top:5px}.meters i+i{background:#ab4200;transform-origin:right}#progress{font-size:13px}
+@media(max-width:850px),(max-height:610px){#courts{max-width:100%;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:660px){header{gap:4px}header button{font-size:12px;padding:9px 5px}header strong{font-size:15px}#multi{padding:8px}#tools{grid-template-columns:1.6fr 1fr;top:-8px;gap:5px}#courts{gap:5px}.court{padding:4px}.score,.score small{font-size:10px}#progress{font-size:11px}#multi h3{font-size:14px}#multi button,#multi select{font-size:12px;padding:8px 5px}}
+.line.compare{grid-template-columns:1.4fr .8fr .8fr .9fr 1.25fr .8fr}#tabs button{padding-inline:2px}
+body{min-height:100vh;background-attachment:fixed}
+aside,article,dialog{box-shadow:0 12px 34px #31598412}
+#field,.court canvas{box-shadow:inset 0 0 36px #5b9bd51c}
+.rank canvas,.name canvas{outline:1px solid #bfcee1}
+button:not(:disabled):hover{filter:brightness(.96)}
+#play,#mplay,.active,#showStats{background:#006e5b;color:#fff}
+#openMulti{background:#e3f1ff}
+dialog::backdrop{backdrop-filter:blur(4px)}
+#ranks{max-height:570px;overflow:auto;scrollbar-width:thin}
+@media(min-width:901px){#courts.size12{max-width:max(720px,calc(130dvh - 405px))}}
+@media(max-width:900px){#ranks{max-height:none}}
+.name{white-space:nowrap}.name span{font-variant-numeric:tabular-nums}
+@media(max-width:400px){.name{font-size:11px;gap:3px}.name canvas{width:16px;height:16px}.name span{font-size:11px}}
+body{background:linear-gradient(150deg,#f6fbff,#e9f1fa 63%,#e7f5f4);font:14px/1.45 system-ui,"Malgun Gothic",sans-serif;min-height:100dvh;color:#142c45;word-break:keep-all}
+main{max-width:1250px;padding:0 24px}header{height:80px;gap:16px}header strong,nav{display:flex;align-items:center;gap:6px}header strong{letter-spacing:-1.2px;font:italic 1000 24px Arial}header svg{margin-right:4px}nav{gap:8px}
+button,select{background:white;border:1px solid #d5e0ec;border-radius:10px;min-height:38px;padding:8px 13px;font-size:13px;transition:background .14s,border-color .14s}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #4f97ed;outline-offset:1px}
+#showStats,#sound{background:white;color:#27445e}#openMulti{background:#e2f5f0;border-color:#bfdfd7;color:#046451}#share{background:#16324e;color:white;border-color:transparent}
+section{grid-template-columns:250px minmax(0,1fr) 244px;gap:18px;align-items:start}
+aside,article,dialog{border:1px solid #d7e3ed;box-shadow:0 6px 24px #1b3b5d09;border-radius:20px;background:white}
+h3{font-size:16px;letter-spacing:-.45px;margin:0}
+#setup,#right{padding:18px}#random,#count{font-size:12px;color:#046c5d;background:#edf9f6;padding:6px 9px;min-height:0;border:0;border-radius:8px}
+#cards{margin:15px 0;display:grid;gap:12px}
+#cards .card{padding:13px;background:#f0f6ff;border:1px solid #dce9fc;border-radius:14px}
+#cards .card+div{background:#fff6ee;border-color:#f6e4d2}
+#cards select{font-size:15px;margin:6px 0 10px;width:100%;padding:7px}
+#cards .card>b{letter-spacing:1px;font:bold 11px Arial}
+#cards p{font-size:12px;line-height:1.5;margin:4px 0 0}
+#cards small{float:right;font-weight:600}
+.checks{display:grid;gap:9px}.checks label{display:flex;align-items:center;justify-content:space-between;flex-direction:row-reverse;font-size:13px;font-weight:600;cursor:pointer}
+.checks input{margin:0;appearance:none;width:34px;height:20px;border-radius:15px;background:#a1b1c3;cursor:pointer;padding:3px}
+.checks input:checked{background:#007861}.checks input:before{content:'';display:block;width:14px;height:14px;background:white;border-radius:50%;transition:transform .15s}.checks input:checked:before{transform:translateX(14px)}.checks input:disabled{opacity:.5}
+details,.live{margin-top:14px;padding-top:12px;border-top:1px solid #e5edf4}summary{color:#45627b;cursor:pointer;font-size:13px}
+.live h3{font-size:14px;margin-bottom:6px}#feed{height:88px;color:#546d82;font-variant-numeric:tabular-nums}#feed div:first-child{color:#006c58;font-weight:700}
+article{padding:16px;justify-self:center;width:100%;max-width:calc(100dvh - 210px);min-width:min(100%,470px)}
+.hud{padding:0 2px 14px}.bar{height:8px}.name span{font:800 18px Arial}#clock{background:#edf3f9;border-radius:9px;padding:6px;color:#17314c;font:700 16px monospace}.team{width:42%}
+#field{border:0;border-radius:14px}footer{gap:7px}footer>*{height:43px}#speed{margin:0;width:75px;padding:5px}#play{font-size:15px;white-space:nowrap}
+#right h3{margin:2px 0 13px}.rank{display:grid;grid-template-columns:20px 21px 1fr 30px 30px;gap:5px;text-align:left;width:100%;height:39px;min-height:0;padding:0;background:none;border:none;border-top:1px solid #ecf1f6;border-radius:0;color:#213851;font-size:12px}
+.rank i{font:600 12px Arial}.rank b,.rank small{width:auto;text-align:right}.rank small{font-variant-numeric:tabular-nums}
+.heads{font-size:11px;height:30px;color:#62768c;border:none}.heads span{grid-column:2/4}.heads b,.heads small{color:inherit;font-size:11px}
+#ranks{max-height:clamp(390px,100dvh - 310px,585px);overflow:auto;padding-right:3px}
+#ranks .rank:hover{background:#eff9f7}#ranks .rank:nth-child(-n+3) i{color:#966508}
+#right #more{color:#046451;background:#f1faf7;border-color:#dcf0ea}
+#panel #clearAll{color:#994033;border:none;background:#fff2ef;font-size:12px}#panel .storage{margin-top:12px;flex-wrap:wrap}#saveNote{margin:0}
+dialog{background:#fff}dialog h3{margin:0}#tools{background:#fff}#tabs button{font-size:13px}#legacy{font-size:12px}
+#multi{width:min(96vw,1380px)}#courts{min-width:min(100%,660px)}#multi .court{background:#f5f9fc}body:has(dialog[open]){overflow:hidden}
+@media(max-width:1110px){section{grid-template-columns:225px minmax(0,1fr) 216px;gap:10px}#setup,#right{padding:12px}main{padding:0 12px}.rank{gap:3px}article{padding:12px}footer button{padding-inline:8px}header{height:70px}}
+@media(max-width:965px){section{grid-template-columns:218px minmax(0,1fr)}#right{grid-column:1/-1}#ranks{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;max-height:none}.heads{display:none}#ranks small:after{content:'전'}#ranks b:after{content:'점'}.rank{grid-template-columns:22px 24px 1fr 48px 48px}.rank b,.rank small{font-size:11px}article{max-width:none}header small{display:none}}
+@media(max-width:720px){main{padding:0 9px}header{height:auto;flex-wrap:wrap;padding:14px 2px 10px;gap:10px}header strong{font-size:21px}header svg{width:29px;height:29px}header small{display:block;margin:0}nav{display:grid;grid-template-columns:1.3fr .85fr 1fr 1.15fr;gap:5px;width:100%}nav button{font-size:12px;padding:5px 1px}
+section{display:flex;flex-direction:column;align-items:stretch}article{order:0;min-width:0;padding:9px}#setup{order:-1;padding:10px}#setup h3{font-size:14px}#cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:8px 0}#cards .card{padding:6px 8px}#cards .card>b,#cards p{display:none}#cards select{margin:0 0 5px;font-size:14px;min-height:34px;padding:4px}#cards b,#cards small{font-size:11px}#cards .card:focus-within p{display:block}
+.checks{display:flex;justify-content:space-between;gap:4px}.checks label{gap:7px;font-size:12px}details{margin:7px 0 0;padding:5px 0 0}summary{font-size:12px}.live{display:none}
+.name{font-size:13px;gap:4px}.name span{font-size:14px}.team{width:41%}#clock{font-size:12px;padding:4px}.hud{padding-bottom:8px}.team small{font-size:10px}.name canvas{width:17px;height:17px}footer{gap:4px;margin-top:8px}footer button,#play,#speed{font-size:12px;padding:4px}#speed{width:54px}#ranks{gap:0 8px}.rank{font-size:11px;grid-template-columns:16px 16px 1fr 34px 24px;gap:2px}.rank canvas{width:16px;height:16px}.rank b:after{display:none}.rank i,.rank small,.rank b{font-size:10px}#tabs button{font-size:12px}#foot{font-size:11px}#courts{min-width:0}}
+@media(max-width:420px){.name{font-size:11px}.name span{font-size:12px}.name canvas{width:14px;height:14px}#ranks{grid-template-columns:1fr;max-height:360px}.rank{font-size:13px;grid-template-columns:24px 24px 1fr 54px 42px}.rank canvas{width:20px;height:20px}#cards small{float:none}.checks label{font-size:11px}}
+#right .rank{margin:0}
+#right .rank small{margin:0}
+@media(max-width:720px){#cards .card:focus-within p{display:none}#setup:has(details[open]) #cards p{display:block}#cards .card>div{font-size:11px}#cards small{margin-left:3px}.name{gap:3px}.team{width:42%}}
+@media(max-width:370px){.team .name canvas{display:none}.name span{font-size:11px}.name{font-size:10px}.checks label{gap:3px}#clock{font-size:11px}}
+[hidden]{display:none!important}
+#battle{max-width:975px;margin:auto;grid-template-columns:245px minmax(0,1fr)}
+.intro{display:flex;justify-content:space-between;align-items:center;margin:14px 0 20px}
+h1{font-size:30px;letter-spacing:-1.5px;margin:0}h1 small{letter-spacing:0;vertical-align:middle;background:#ddf4ed;color:#006851;border-radius:20px;padding:5px 11px}
+#guide{margin:4px 0 0;font-size:14px}
+#chooser{display:grid;grid-template-columns:1fr 310px;align-items:start;gap:22px}
+#nations{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:11px}
+.nation{border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;gap:3px;min-width:0;padding:14px 0;background:#fffffffa;box-shadow:0 4px 10px #19385806;transition:transform .16s}
+.nation:hover{transform:translateY(-3px);border-color:#70b3ab}
+.nation canvas,#duo canvas{border-radius:50%;height:clamp(42px,6vh,60px);width:auto;box-shadow:0 0 0 3px white,0 4px 12px #14336429;outline:1px solid #0001}
+.nation span{font-size:15px;margin-top:6px;font-weight:750}
+.nation small{font-size:11px;color:#526b83;font-weight:500}
+.nation[data-seat="1"]{--t:#125ab9;background:#e9f3ff}
+.nation[data-seat="2"]{--t:#b7470a;background:#fff3e8}
+.nation[aria-pressed=true]{border-color:var(--t);box-shadow:inset 0 0 0 1px var(--t);color:var(--t)}
+.nation[aria-pressed=true]:before{content:attr(data-seat);position:absolute;top:6px;left:6px;background:var(--t);border-radius:50%;color:white;width:22px;line-height:22px;font-size:12px}
+#matchbox{position:sticky;top:10px;padding:18px}
+#emptyPick{border:none;color:#56708b;font-size:12px;min-height:30px;padding:0 4px}
+#duo{display:grid;gap:10px;margin:14px 0}
+.seat{--team:#105abd;display:block;width:100%;background:#f0f6ff;border-color:#cfe2f7;text-align:left;padding:13px;color:var(--team);min-height:124px}
+.seat+button{--team:#a43d00;background:#fff6ee;border-color:#f6dfc8}
+.seat.current{border-color:var(--team)}
+.seat div{display:flex;align-items:center;gap:12px;font-size:16px}
+.seat small{color:var(--team);font-weight:bold;font-size:11px;display:block}
+#duo canvas,.placeholder{width:42px;height:42px;flex:none}
+.placeholder{border-radius:50%;border:1px dashed currentColor;display:grid;place-items:center;font-size:21px}
+.seat p{font-size:12px;font-weight:500;margin:9px 0 0}
+#matchbox>button{width:100%;margin-top:10px}
+#launch{background:#00725d;color:white;font-size:16px;min-height:48px}
+#matchbox .checks{margin-bottom:6px}#matchbox .checks label{width:100%}
+@media(max-width:1070px){#nations{grid-template-columns:repeat(4,minmax(0,1fr))}#chooser{grid-template-columns:1fr 265px;gap:12px}}
+@media(max-width:800px){#chooser{display:flex;flex-direction:column}#matchbox{order:-1;z-index:2;width:100%;padding:9px;top:0;display:grid;grid-template-columns:1fr 1fr;gap:6px}#matchbox .row{grid-column:1/-1}#matchbox .checks{grid-column:1/-1;margin:0}#matchbox>button{margin:0;min-height:37px;font-size:13px}#duo{grid-column:1/-1;grid-template-columns:1fr 1fr;margin:0;gap:6px}.seat{padding:8px;min-height:57px}.seat div{gap:7px;font-size:13px}.seat p{font-size:11px;line-height:1.3;margin:6px 0 0}.placeholder,#duo canvas{width:30px;height:30px}#nations{width:100%;gap:7px}.nation span{font-size:13px}.nation canvas{height:36px}.nation small{font-size:10px}.nation{padding:10px 0}.intro{margin:5px 0 10px}h1{font-size:23px}#guide{font-size:12px}#battle{display:flex;flex-direction:column}#battle article{order:-2}#setup{width:100%}#cards p{display:block}nav{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:520px){#nations{grid-template-columns:repeat(3,minmax(0,1fr))}#matchbox{position:static}#matchbox .row h3{font-size:14px}#matchbox .row{margin:-4px 0}#matchbox .checks label{font-size:12px}#matchbox{position:sticky}#duo p{max-height:48px;overflow:auto}#nations button{scroll-margin-top:270px}}
+@media(max-height:600px){#matchbox{position:static}}
+#ruleBar,.modeNote,.arenaRule{border-radius:10px;background:#eaf2ff;color:#1b5087;font-size:12px;padding:8px 10px;margin:0 0 9px}
+#ruleBar:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:6px;font-variant-numeric:tabular-nums}
+#ruleBar.eventOn{background:#142e4a;color:white}#ruleBar.eventOn b{color:#8affd9}
+.modeNote{grid-column:1/-1;margin:6px 0;font-size:12px;line-height:1.55}.arenaRule{font-size:11px;margin:5px 0 0;padding:3px;text-align:center}
+#matchbox .checks{gap:8px}#matchbox .checks label{width:100%}
+@media(max-width:800px){#matchbox .checks{display:flex;gap:10px}#matchbox .checks label{width:auto}.modeNote{font-size:11px;margin:0;padding:4px 8px}#ruleBar{font-size:11px}}
+@media(max-height:720px) and (max-width:800px){#matchbox{position:static}}
+</style>
+<main>
+<header><strong><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#00735d"/><path d="M9 8L15 10 30 26 26 30 10 14ZM31 8L25 10 10 26 14 30 30 14Z" fill="#fff"/><path d="M8 22L18 32M22 32L32 22M9 31L13 27M27 27L31 31" stroke="#98ffe4" stroke-width="3"/></svg>BLADE <em>CUP</em></strong><small>24개국 자유 대결</small>
+<nav><button id=showStats>통계</button><button id=sound>소리 켜기</button><button id=share>링크 복사</button></nav></header>
+<div id=lobby>
+<div class=intro><div><h1>나라 선택 <small>24개국</small></h1><p id=guide aria-live=polite>대결할 두 나라를 골라 주세요.</p></div><button id=shuffle>랜덤 선택</button></div>
+<div id=chooser><div id=nations></div>
+<aside id=matchbox>
+<div class=row><h3>선택한 대진</h3><button id=emptyPick>선택 해제</button></div>
+<div id=duo></div>
+<div class=checks><label><input type=checkbox id=power checked>고유 기술</label><label><input id=chaos type=checkbox checked>랜덤 모드</label></div><div id=note class=modeNote>시작 자세와 첫 기술 타이밍이 바뀌어요. 공통 규칙 1개와 3초간 지속되는 돌발 효과가 양쪽에 적용돼요.</div>
+<button id=launch disabled>경기 시작</button><button id=openMulti disabled>동시 경기 설정</button>
+</aside></div></div>
+<section id=battle hidden>
+<aside id=setup><h3>대결 정보</h3><div id=cards></div>
+<details><summary>경기 규칙</summary><p>명중하면 검이 8씩 자라요. 성장전에서는 14씩 자라요. 랜덤 모드의 첫 돌발 효과는 4~6초 뒤에, 이후에는 6~9초마다 발생해요. 2초 동안 맞히지 못하면 상대를 더 빠르게 추격해요. 45초 뒤 체력이 높은 쪽이 승리합니다.</p></details>
+<div class=live><h3>경기 중계</h3><div id=feed></div></div></aside>
+<article><div class="row hud" id=hud></div><div id=ruleBar hidden><b id=ruleName></b><span id=ruleText></span></div><canvas id=field width=1200 height=1200 aria-label="국가 대항전 경기장"></canvas>
+<footer><button id=play>▶ 경기 시작</button><select aria-label="경기 속도" id=speed><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select><button id=reset>재시작</button><button id=back>나라 선택</button></footer></article>
+</section>
+<div id=foot>전적은 이 브라우저에만 저장돼요.　·　국가별 기술과 수치는 게임용 설정입니다.</div></main>
+<dialog id=multi><div class=row><h3>동시 경기</h3><b id=progress></b><button id=mstats>통계</button><button id=mclose>닫기 ✕</button></div>
+<div id=tools><select id=mode aria-label="경기 수"><option value=2>2경기 · 4개국</option><option value=4 selected>4경기 · 8개국</option><option value=8>8경기 · 16개국</option><option value=12>12경기 · 24개국</option></select><select id=mspeed aria-label="동시 경기 속도"><option value=1>1×</option><option value=2>2×</option><option value=4>4×</option><option value=8>8×</option><option value=16>16×</option></select><button id=mix>대진 섞기</button><button id=mplay>▶ 동시 시작</button></div>
+<p id=mhint></p><div id=courts></div></dialog>
+<dialog id=panel><div class=row><h3>대결 통계</h3><button id=closePanel>닫기 ✕</button></div><div id=tabs></div><p id=legacy></p><div id=report></div><div class="row storage"><small id=saveNote></small><button id=clearAll>기록 초기화</button></div></dialog><script>
+const $=id=>document.getElementById(id);let C=$('field').getContext('2d'),tau=Math.PI*2,R=35,cols=['#105abd','#ab4200'],rand=Math.random
+C.scale(2,2)
+const data=[
+['대한민국','태권 연격','돌진 후 2.5초간 검 회전 속도 1.85배',6],
+['인도','차크라','2.55초간 반대쪽에 두 번째 검 소환',6],
+['북한','핵 충격파','경고 후 경기장 전체에 피해 21, 강한 밀치기',10],
+['일본','발도술','순간 접근해 2초간 검 길이 +65',6],
+['미국','독수리 강습','유도 깃털 3개 발사, 각각 피해 4',7.5],
+['브라질','삼바 스텝','3초간 이동 가속과 회피율 50%',6],
+['독일','강철 장갑','2.1초간 받는 피해 75% 감소',7],
+['프랑스','펜싱 반격','1.45초간 받은 피해의 절반을 반사하고 절반만 받음',6],
+['중국','용의 숨결','적중 시 피해 19의 화염구 발사',7],
+['캐나다','단풍의 축복','체력 10 회복',8],
+['러시아','동토','3초간 상대의 이동과 검 회전 50% 감소',7],
+['이탈리아','검투사','다음 두 번의 검 공격 피해 +8',8],
+['스웨덴','오로라','피해 15를 흡수하는 보호막 생성',10],
+['스위스','시간 정지','상대의 이동과 회전을 1.2초 정지',7],
+['튀르키예','초승달','검 회전 방향을 바꾸고 근거리 피해 15',6],
+['방글라데시','몬순','4초 동안 상대를 끌어당기며 검 길이 +70, 회전 1.1배',7],
+['영국','왕실 근위대','다음 피해를 한 번 막고 체력 2 회복',8],
+['스페인','붉은 돌진','상대에게 돌진하며 검을 겨누고 2초간 검 길이 +45, 다음 타격 피해 +4',6],
+['아르헨티나','태양의 맥동','빛의 파동으로 상대에게 피해 9, 체력 4 회복',8],
+['네덜란드','풍차 회전','회전 방향을 뒤집고 3초간 검 회전 1.8배',6],
+['핀란드','얼음 요새','보호막 8 생성, 상대를 1초 동안 둔화',8],
+['베트남','금빛 별','검 길이 영구 +12, 다음 타격에 추가 피해 8',6],
+['이집트','사막의 수호자','모래 폭풍으로 260 이내 피해 10, 보호막 6 생성',8],
+['태국','무에타이','상대에게 접근해 3.2초간 검 적중 시 피해 +8',6]]
+function flag(i){
+let a=document.createElement('canvas');a.width=a.height=160;let g=a.getContext('2d');g.scale(1.6,1.6)
+let w='#fff',r='#e21e3c',u='#14439a',y='#ffdc35',v='#00884a',rect=(c,x=0,z=0,l=100,h=100)=>{g.fillStyle=c;g.fillRect(x,z,l,h)},dot=(c,x,z,s)=>{g.fillStyle=c;g.beginPath();g.arc(x,z,s,0,tau);g.fill()},star=(c,x,z,s,n=5)=>{g.fillStyle=c;g.beginPath();for(let k=0;k<n*2;k++){let t=k*Math.PI/n,b=k%2?s*.42:s;g.lineTo(x+Math.sin(t)*b,z-Math.cos(t)*b)}g.fill()},bands=(arr,vert=false)=>arr.forEach((c,j)=>{let t=100/arr.length;vert?rect(c,t*j,0,t+.2):rect(c,0,t*j,100,t+.2)})
+rect(w)
+switch(i){
+case 0:g.translate(50,50);g.rotate(.57);dot(u,0,0,23);g.fillStyle=r;g.beginPath();g.arc(0,0,23,Math.PI,tau);g.fill();dot(r,-11.5,0,11.5);dot(u,11.5,0,11.5);for(let j=0;j<4;j++){g.save();if(j>1)g.rotate(-1.14);if(j%2)g.rotate(Math.PI);for(let k=0;k<3;k++){rect('#151827',-43+k*5,-11,3.4,22);if(j===1||j===2&&k===1||j===3&&k!==1)rect(w,-43+k*5,-1,3.5,2)}g.restore()}break
+case 1:bands(['#ff922e',w,v]);dot(u,50,50,15);dot(w,50,50,13);g.translate(50,50);for(let k=0;k<24;k++){g.rotate(tau/24);rect(u,0,-.5,14,1)}break
+case 2:rect(u);rect(w,0,19,100,62);rect(r,0,22,100,56);dot(w,33,50,23);star(r,33,50,22);break
+case 3:dot(r,50,50,26);break
+case 4:bands(Array.from({length:13},(_,k)=>k%2?w:r));rect(u,0,0,52,54);for(let k=0;k<25;k++)star(w,6+k%5*10,8+Math.floor(k/5)*10,4);break
+case 5:rect(v);g.translate(50,50);g.scale(1,.72);g.rotate(Math.PI/4);rect(y,-34,-34,68,68);g.rotate(-Math.PI/4);g.scale(1,1/.72);dot(u,0,0,20);g.rotate(.27);rect(w,-19,-2,38,4);break
+case 6:bands(['#111',r,y]);break
+case 7:bands([u,w,r],true);break
+case 8:rect(r);star(y,31,40,17);for(let k=0;k<4;k++)star(y,52+8*Math.sin(k),20+13*k,5);break
+case 9:rect(r);rect(w,21,0,58);star(r,50,48,27,11);rect(r,48,50,4,30);break
+case 10:bands([w,u,r]);break
+case 11:bands([v,w,r],true);break
+case 12:rect('#0065a1');rect(y,32,0,13);rect(y,0,44,100,13);break
+case 13:rect(r);rect(w,41,19,18,62);rect(w,19,41,62,18);break
+case 14:rect(r);dot(w,42,50,27);dot(r,50,50,22);star(w,70,50,12);break
+case 15:rect('#006951');dot(r,45,50,30);break
+case 16:rect('#12346f');for(let c of [w,r]){g.strokeStyle=c;g.lineWidth=c===w?14:6;g.beginPath();g.moveTo(-12,5);g.lineTo(112,95);g.moveTo(112,5);g.lineTo(-12,95);g.stroke()}
+rect(w,0,34,100,32);rect(w,34,0,32);rect(r,0,40,100,20);rect(r,40,0,20);break
+case 17:rect('#ba1625');rect('#ffca25',0,25,100,50);rect('#b02632',24,43,15,15);dot('#b02632',31.5,57,7);rect(w,28,43,3,16);rect('#db9828',23,37,17,5);dot(u,32,51,3);break
+case 18:bands(['#72b6e8',w,'#72b6e8']);star('#eea21a',50,50,16,24);dot('#ffc93a',50,50,8);break
+case 19:bands(['#b51f35',w,'#204997']);break
+case 20:rect('#063b83',29,0,20);rect('#063b83',0,40,100,20);break
+case 21:rect('#da251d');star('#ffec00',50,52,30);break
+case 22:bands(['#ce172e',w,'#111']);g.fillStyle='#c89929';g.beginPath();g.moveTo(38,43);g.lineTo(62,43);g.lineTo(59,58);g.lineTo(50,51);g.lineTo(41,58);g.fill();dot('#c89929',50,41,4);rect('#c89929',47,44,6,17);rect('#c89929',42,60,16,3);break
+case 23:bands(['#ac172e',w,'#262758','#262758',w,'#ac172e']);break}
+return a}
+let flags=data.map((_,i)=>flag(i)),stats=data.map(()=>[0,0]),fighters=[],fx=[],shots=[],state='ready',t=0,rate=1,audio,on=false,delay=0,champ='',shake=0
+try{stats=JSON.parse(localStorage.blade16)||stats}catch{}
+const panel=$('panel'),nameOf=i=>data[i][0],empty=()=>({old:stats.map(a=>a[0]),teams:data.map(()=>({g:0,w:0,d:0,run:0,best:0,hits:0,skills:0,time:0,vs:data.map(()=>[0,0,0])})),recent:[]})
+let book=empty(),failed=false,tab=0,focusId=0,opp=1,sortKey='wins'
+try{let saved=JSON.parse(localStorage.getItem('bladeCup2'));if(Array.isArray(saved?.stats)&&saved.book?.teams){stats=saved.stats;book=saved.book}}catch{}
+stats=data.map((_,i)=>Array.isArray(stats?.[i])&&stats[i].length===2&&stats[i].every(Number.isSafeInteger)?stats[i]:[0,0])
+book.old??=stats.map(x=>x[0])
+book.recent=Array.isArray(book.recent)?book.recent.filter(m=>m?.ids?.length===2&&Array.isArray(m.ids)&&m.ids.every(i=>Number.isInteger(i)&&data[i])&&Array.isArray(m.hp)&&m.hp.every(Number.isFinite)&&Number.isFinite(Number(m.time))).slice(0,100):[]
+const defaults=empty()
+book.old=data.map((_,i)=>book.old[i]??0)
+book.teams=defaults.teams.map((d,i)=>{let v={...d,...book.teams[i]};v.vs=d.vs.map((a,j)=>v.vs?.[j]||a);return v})
+if(book.balance04)book.balance04=data.map((_,i)=>book.balance04[i]||{g:0,w:0,d:0,timeout:0})
+function saveBook(){try{localStorage.setItem('bladeCup2',JSON.stringify({stats,book}));failed=false}catch{failed=true}
+$('saveNote').textContent=failed?'저장 실패 · 이번 화면에만 기록됩니다':'이 브라우저에 자동 저장'}
+function record(win){
+for(let p of fighters){
+let fresh=book.balance04??=data.map(()=>({g:0,w:0,d:0,timeout:0}))
+let z=fresh[p.i];z.g++;if(p===win)z.w++;if(!win)z.d++;if(fighters.every(f=>f.hp>0))z.timeout++
+let v=book.teams[p.i],r=!win?1:p===win?0:2
+v.g++;v.vs[fighters[1-p.j].i][r]++;if(r===0)v.w++;if(r===1)v.d++
+v.run=r===0?v.run+1:0;v.best=Math.max(v.best,v.run);v.time+=t;v.hits+=p.hits;v.skills+=p.skills
+}
+book.recent.unshift({rule:env.id,events:env.history.slice(),ids:fighters.map(p=>p.i),hp:fighters.map(p=>p.hp),win:win?win.i:-1,time:t.toFixed(1),power:$('power').checked})
+book.recent.length=Math.min(100,book.recent.length)
+}
+const pct=(w,g)=>g?(w*100/g).toFixed(1)+'%':'—',avg=(x,g)=>g?(x/g).toFixed(1):'—',card=(l,n)=>'<div><small>'+l+'</small><strong>'+n+'</strong></div>',opts=i=>data.map(([n],k)=>'<option value="'+k+'" '+(k===i?'selected':'')+'>'+n+'</option>').join('')
+function displayStats(){
+let root=$('report'),g=stats.reduce((a,b)=>a+b[0],0)/2,teams=book.teams,detail=teams.reduce((n,v)=>n+v.g,0)/2
+$('tabs').innerHTML=['전체 기록','국가 분석','최근 경기','밸런스'].map((n,j)=>'<button class="'+(tab===j?'active':'')+'" onclick="switchTab('+j+')">'+n+'</button>').join('')
+$('legacy').textContent=book.old.some(Boolean)?'이전 기록은 총 경기·승리·전체 승률에 포함돼요. 세부 통계는 업데이트 이후 경기부터 집계해요.':'경기 종료 시 기록됩니다. 승률은 무승부를 포함한 전체 경기 중 승리 비율입니다.'
+if(tab===3){
+$('legacy').textContent='v0.4 이후 이 브라우저에서 끝난 경기만 집계합니다. 판정 경기는 45초 뒤 양쪽 모두 체력이 남은 경우입니다.'
+let rows=data.map((d,i)=>({i,g:0,w:0,d:0,timeout:0,...book.balance04?.[i]})).sort((a,b)=>b.w-a.w||b.w/(b.g||1)-a.w/(a.g||1))
+let sum=k=>rows.reduce((n,v)=>n+v[k],0)/2
+root.innerHTML='<div class=metrics>'+card('경기 수',sum('g'))+card('무승부',sum('d'))+card('판정 비율',pct(sum('timeout'),sum('g')))+'</div><div class="line compare labels"><span>국가</span><span>경기</span><span>승리</span><span>무승부</span><span>승률</span><span>판정</span></div>'+rows.map(v=>'<div class="line compare"><span>'+nameOf(v.i)+'</span><span>'+v.g+'</span><span>'+v.w+'</span><span>'+v.d+'</span><b>'+pct(v.w,v.g)+'</b><span>'+v.timeout+'</span></div>').join('')
+return
+}
+if(tab===0){
+let ids=data.map((_,i)=>i),score=i=>sortKey==='wins'?stats[i][1]:sortKey==='rate'?(stats[i][0]?stats[i][1]/stats[i][0]:-1):teams[i].best
+ids.sort((a,b)=>score(b)-score(a)||stats[b][1]-stats[a][1])
+root.innerHTML='<div class=metrics>'+card('총 경기',g+'전')+card('평균 경기 시간',detail?avg(teams.reduce((s,v)=>s+v.time,0),2*detail)+'초':'—')+card('최다 연승',Math.max(...teams.map(v=>v.best))+'승')+'</div><div class=row><small>국가를 누르면 상세 분석으로 이동해요.</small><select id=sorter><option value=wins>승리 많은 순</option><option value=rate>승률순</option><option value=best>최다 연승순</option></select></div><div class="line labels"><span>국가</span><span>경기</span><span>승리</span><span>전체 승률</span><span>최다 연승</span></div>'+ids.map(i=>{let [n,w]=stats[i];return '<button class=line onclick="inspectTeam('+i+')"><span>'+nameOf(i)+'</span><span>'+n+'</span><span>'+w+'</span><b style="--win:'+(n?100*w/n:0)+'%">'+pct(w,n)+'</b><span>'+teams[i].best+'</span></button>'}).join('')
+$('sorter').value=sortKey;$('sorter').onchange=e=>{sortKey=e.target.value;displayStats()}
+}else if(tab===1){
+let i=focusId,v=teams[i],a=v.vs[opp],n=a.reduce((x,y)=>x+y,0),form=book.recent.filter(m=>m.ids.includes(i)).slice(0,10)
+root.innerHTML='<div class=row><select aria-label="분석 국가" onchange="inspectTeam(+this.value)">'+opts(i)+'</select><b>VS</b><select id=opponent aria-label="상대 국가" onchange="opp=+this.value;displayStats()">'+opts(opp)+'</select></div><div class=duel><small>상대 전적 · '+nameOf(i)+' 기준</small><h2>'+a[0]+'승　'+a[1]+'무　'+a[2]+'패</h2><div class=split style="background:linear-gradient(90deg,#008263 '+(n?100*a[0]/n:0)+'%,#657994 0 '+(n?100*(a[0]+a[1])/n:100)+'%,#ce5732 0)"></div>'+(n?'상대 승률 '+pct(a[0],n):'아직 두 국가의 대결 기록이 없어요.')+'</div><h3>'+nameOf(i)+' · 전체 상대</h3><p>'+v.g+'전　'+v.w+'승 '+v.d+'무 '+(v.g-v.w-v.d)+'패</p><div class=metrics>'+card('현재 연승',v.run)+card('최다 연승',v.best)+card('승률',pct(v.w,v.g))+card('평균 검 명중',avg(v.hits,v.g))+card('평균 기술 발동',avg(v.skills,v.g))+card('평균 시간(초)',avg(v.time,v.g))+'</div><p>최근 100경기 중 최신 10전 · 왼쪽부터 최신순</p>'+ (form.map(m=>'<b class="badge '+(m.win===i?'good':m.win<0?'tie':'bad')+'">'+(m.win===i?'승':m.win<0?'무':'패')+'</b>').join('')||'기록 없음')
+$('opponent').options[i].disabled=true
+}else{
+root.innerHTML='<p>최근 100경기까지 표시합니다. 점수는 종료 시 남은 체력입니다.</p>'+ (book.recent.map((m,k)=>'<button class=match onclick="inspectTeam('+m.ids[0]+','+m.ids[1]+')"><small>#'+(g-k)+'</small><span class="'+(m.win===m.ids[0]?'winner':'')+'">'+nameOf(m.ids[0])+'</span><span>'+m.hp.join(' : ')+'</span><span class="'+(m.win===m.ids[1]?'winner':'')+'">'+nameOf(m.ids[1])+'</span><small>'+m.time+'초<br>'+(m.power?'기술 ON':'기술 OFF')+'<br>'+(rules[m.rule]?.[0]||'기본')+'</small></button>').join('')||'<div class=duel>첫 경기를 마치면 결과가 여기에 표시돼요.</div>')
+}}
+function switchTab(n){tab=n;displayStats();panel.scrollTop=0}
+function inspectTeam(i,j){focusId=i;opp=j??(opp===i?(i+1)%data.length:opp);switchTab(1)}
+$('showStats').onclick=()=>{focusId=picks[0]??(picks[1]===0?1:0);opp=picks[1]??((focusId+1)%data.length);switchTab(0);panel.showModal();panel.scrollTop=0}
+$('closePanel').onclick=()=>panel.close()
+function ranks(){saveBook()}
+function beep(f,d=.09){if(inside||!on)return;let o=audio.createOscillator(),g=audio.createGain();o.connect(g);g.connect(audio.destination);o.frequency.value=f;o.frequency.exponentialRampToValueAtTime(f*.45,audio.currentTime+d);g.gain.value=.075;g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+d);o.start();o.stop(audio.currentTime+d)}
+$('sound').onclick=()=>{audio??=new AudioContext();audio.resume();on=!on;$('sound').textContent=on?'소리 끄기':'소리 켜기';beep(600)}
+let picks=[null,null],seat=0,inLobby=true
+const nationList=$('nations')
+nationList.innerHTML=data.map((d,i)=>'<button type="button" class=nation data-id="'+i+'"><canvas width=120 height=120></canvas><span>'+d[0]+'</span><small>'+d[1]+'</small></button>').join('')
+const choices=Array.from(nationList.children)
+choices.forEach((el,i)=>{
+ el.querySelector('canvas').getContext('2d').drawImage(flags[i],0,0,120,120)
+ el.onclick=()=>pick(i)
+})
+function pick(i){
+ const prev=picks.indexOf(i)
+ if(prev!==-1){picks[prev]=null;seat=prev}
+ else{picks[seat]=i;seat=1-seat}
+ paintPicks()
+}
+function paintPicks(){
+ let full=picks.every(i=>i!==null)
+ $('launch').disabled=$('openMulti').disabled=!full
+ $('emptyPick').disabled=picks.every(i=>i===null)
+ $('guide').textContent=full?'경기 시작을 누르거나 대진을 바꿔 보세요.':(seat===0?'첫 번째':'두 번째')+' 나라를 선택하세요.'
+ choices.forEach((el,i)=>{let s=picks.indexOf(i);el.dataset.seat=s+1;el.setAttribute('aria-pressed',s>=0)})
+ $('duo').innerHTML=picks.map((i,j)=>{
+ let d=data[i]
+ return '<button class="seat '+(seat===j?'current':'')+'" aria-pressed="'+(seat===j)+'"><div>'+(d?'<canvas width=96 height=96></canvas>':'<span class=placeholder>+</span>')+'<span><small>PLAYER 0'+(j+1)+'</small>'+(d?d[0]:'나라 선택')+'</span></div>'+(d&&$('power').checked?'<p><b style="color:var(--team)">'+d[1]+' · '+d[3]+'초</b><br>'+($('power').checked?d[2]:'고유 기술 꺼짐')+'</p>':'')+'</button>'
+ }).join('')
+ Array.from($('duo').children).forEach((b,j)=>{
+ if(picks[j]!==null)b.querySelector('canvas').getContext('2d').drawImage(flags[picks[j]],0,0,96,96)
+ b.onclick=()=>{seat=j;paintPicks()}
+ })
+}
+$('emptyPick').onclick=()=>{picks=[null,null];seat=0;paintPicks()}
+$('shuffle').onclick=()=>{let i=Math.floor(rand()*data.length);picks=[i,(i+1+Math.floor(rand()*(data.length-1)))%data.length];seat=0;paintPicks()}
+function showLobby(visible){
+ inLobby=visible;$('lobby').hidden=!visible;$('battle').hidden=visible
+ window.scrollTo(0,0)
+}
+$('launch').onclick=()=>{if(picks.includes(null))return;lastScene='';showLobby(false);init();toggle()}
+$('back').onclick=()=>{
+ if(['run','pause'].includes(state)&&!confirm('진행 중인 경기를 취소하고 나라 선택으로 돌아갈까요?'))return
+ state='ready';showLobby(true);paintPicks()
+}
+if(location.protocol==='file:')$('share').hidden=true
+$('power').onchange=paintPicks
+let shareTimer
+$('share').onclick=async()=>{
+ const url=location.origin+location.pathname
+ try{await navigator.clipboard.writeText(url);$('share').textContent='복사 완료';clearTimeout(shareTimer);shareTimer=setTimeout(()=>$('share').textContent='링크 복사',1800)}
+ catch{prompt('아래 게임 링크를 복사하세요.',url)}
+}
+
+function log(s){if(inside)return;$('feed').insertAdjacentHTML('afterbegin','<div>'+t.toFixed(1)+'　'+s+'</div>');if($('feed').children.length>4)$('feed').lastChild.remove()}
+function set(s){state=s;if(inside)return;$('play').textContent=({ready:'▶ 경기 시작',run:'Ⅱ 일시 정지',pause:'▶ 계속하기',end:'↻ 다시 대결'})[s]}
+const rules=[
+ ['기본','기존 경기 규칙'],
+ ['쾌속전','이동 속도 20% 증가'],
+ ['장검전','시작 검 길이 +30'],
+ ['난타전','검 회전 속도 20% 증가'],
+ ['성장전','명중할 때마다 길이 +14'],
+ ['반동전','피격 시 밀려나는 속도 40% 증가'],
+ ['접근전','상대를 향한 가속 35% 증가']
+]
+const moments=[
+ ['',''],
+ ['회오리','검 회전 속도 +55%'],
+ ['중력장','서로 강하게 끌어당김'],
+ ['거대화','검 길이 +55'],
+ ['역회전','검이 반대로 회전'],
+ ['방어막','받는 피해 절반'],
+ ['질주','이동 속도 +45%']
+]
+let env
+function newEnv(){
+ let enabled=$('chaos').checked
+ return {id:enabled?1+Math.floor(rand()*6):0,tilt:enabled?(rand()-.5)*180:0,angle:enabled?(rand()-.5)*2:0,spin:enabled&&rand()<.5?-1:1,first:enabled?.8+rand()*.4:1,active:0,last:0,next:4+rand()*2,until:0,history:[]}
+}
+function updateEnv(){
+ if(!env.id)return
+ if(env.active&&t>=env.until)env.active=0
+ if(t<env.next)return
+ let options=[1,2,3,4,5,6].filter(x=>x!==env.last)
+ env.active=env.last=options[Math.floor(rand()*options.length)]
+ env.until=t+3;env.next=t+6+rand()*3;env.history.push(env.active)
+ log('돌발 · '+moments[env.active][0]);beep(990,.16)
+}
+function statusLine(){
+ let a=env.active
+ let note=state==='end'?'경기 종료':a?moments[a].join(' · ')+' '+Math.max(0,env.until-t).toFixed(1)+'초':rules[env.id][1]
+ $('ruleBar').hidden=!env.id
+ $('ruleBar').className=a?'eventOn':''
+ $('ruleName').textContent=rules[env.id][0]
+ $('ruleText').textContent=note
+}
+function eventBorder(){
+ if(!env?.active||state==='end')return
+ let hue=['','#8039ca','#1566cd','#b75500','#ac2856','#0d8075','#cc4622'][env.active]
+ C.save()
+ C.lineWidth=7;C.strokeStyle=hue;C.globalAlpha=.6+.25*Math.sin(t*6)
+ C.beginPath();C.roundRect(4,4,592,592,16);C.stroke()
+ C.setLineDash([16,22]);C.lineDashOffset=-t*100;C.lineWidth=3
+ C.beginPath();C.arc(300,300,207,0,tau);C.stroke()
+ C.restore()
+}
+
+$('chaos').onchange=()=>{$('note').hidden=!$('chaos').checked}
+function makeFighter(i,j,e=env){let c=cols[j],d=data[i];return {j,i,c,d,x:145+310*j,y:291+18*j+(j?-1:1)*e.tilt,vx:j?-210:210,vy:rand()*320-160,hp:100,a:(j?Math.PI+.65:-.65)+(j?-1:1)*e.angle,dir:(j?-1:1)*e.spin,len:e.id===2?125:95,cd:d[3]*e.first,lock:0,buff:0,slow:0,stop:0,armor:0,bonus:0,warn:0,last:0,hits:0,skills:0,trail:[]}}
+function init(){
+env=newEnv();set('ready');acc=0;t=delay=shake=0;fx=[];shots=[];$('feed').innerHTML='';log('두 나라가 입장했습니다.')
+$('hud').innerHTML='<div class=team id=h0></div><div id=clock></div><div class=team id=h1></div>'
+$('cards').innerHTML=picks.map((i,j)=>'<div class=card><h3>'+nameOf(i)+'</h3><div id=d'+j+'></div></div>').join('')
+fighters=[0,1].map(j=>{let i=picks[j],d=data[i],c=cols[j],h=$('h'+j)
+$('d'+j).innerHTML='<b style="color:'+c+'">'+d[1]+'</b> <small>'+d[3]+'초</small><p>'+($('power').checked?d[2]:'고유 기술 꺼짐')+'</p>'
+h.innerHTML='<div class=name><canvas></canvas>'+d[0]+'<span id=hp'+j+'></span></div><div class=bar><div style="--c:'+c+'" id=b'+j+'></div></div><small id=m'+j+'></small>'
+let a=h.querySelector('canvas');a.width=a.height=100;a.getContext('2d').drawImage(flags[i],0,0,100,100)
+return makeFighter(i,j)})
+hud();draw()}
+function hud(){statusLine();$('clock').textContent=(45-t).toFixed(1);for(let p of fighters){let j=p.j;$('hp'+j).textContent=p.hp;$('b'+j).style.width=p.hp+'%';$('m'+j).textContent='검 '+lengthOf(p)+($('power').checked?'  ·  '+(p.warn?'☢ 경고':p.buff?'발동 중':p.armor?'보호막 '+p.armor:p.cd.toFixed(1)+'초'):'')}}
+function toggle(){if(state==='end')init();set(state==='run'?'pause':'run');beep(800)}
+$('play').onclick=toggle
+$('reset').onclick=()=>{if(state==='end'||confirm('진행 중인 경기를 취소하고 다시 시작할까요?')){init();toggle()}}
+$('speed').onchange=()=>{rate=+$('speed').value}
+$('clearAll').onclick=()=>{if(confirm('승리 기록과 세부 통계, 최근 경기 기록을 모두 지울까요?')){stats=data.map(()=>[0,0]);book=empty();ranks();switchTab(0)}}
+document.onkeydown=e=>{if(!inLobby&&!multi.open&&!panel.open&&e.code==='Space'&&!['SELECT','INPUT','SUMMARY','BUTTON'].includes(e.target.tagName)){e.preventDefault();if(!e.repeat)toggle()}}
+function effect(p,s,c=p.c,size=90){fx.push({x:p.x,y:p.y,s,c,size,age:0})}
+function hurt(p,q,n){if(env.active===5)n=Math.ceil(n/2)
+if(q.i===16&&q.armor){q.armor=0;q.hp=Math.min(100,q.hp+2);effect(q,'근위대');return false}
+if(q.buff&&q.i===5&&rand()<.5){effect(q,'회피');return}
+if(q.buff&&q.i===6)n=Math.ceil(n/4)
+if(q.buff&&q.i===7){p.hp=Math.max(0,p.hp-Math.floor(n/2));n=Math.ceil(n/2);effect(p,'반사')}
+let block=Math.min(q.armor,n);q.armor-=block;n-=block;q.hp=Math.max(0,q.hp-n);effect(q,n?'−'+n:'방어',p.c);beep(270+rand()*140);shake=4;return true}
+function lengthOf(p){return p.len+(env.active===3?55:0)+(p.buff?(p.i===3?65:p.i===15?70:p.i===17?45:0):0)}
+function skill(p,q,dist,nx,ny){
+p.skills++;p.cd=p.d[3];log(p.d[0]+' · '+p.d[1]);effect(p,p.d[1],p.c,155);beep(850,.18)
+switch(p.i){
+case 0:p.buff=2.5;p.vx=nx*580;p.vy=ny*580;break
+case 1:case 5:case 7:case 15:p.buff=p.i===7?1.45:p.i===15?4:p.i===1?2.55:3;break
+case 2:p.warn=1.2;break
+case 3:p.buff=2;p.x=q.x-nx*105;p.y=q.y-ny*105;p.a=Math.atan2(ny,nx);break
+case 4:case 8:for(let k=p.i===4?-1:0;k<=(p.i===4?1:0);k++){let a=Math.atan2(ny,nx)+k*.7;shots.push({p,q,x:p.x,y:p.y,vx:Math.cos(a)*400,vy:Math.sin(a)*400,life:2})}break
+case 6:p.buff=2.1;break
+case 9:p.hp=Math.min(100,p.hp+10);break
+case 10:q.slow=3;break
+case 11:p.bonus=2;break
+case 12:p.armor=15;break
+case 13:q.stop=1.2;break
+case 14:p.dir*=-1;effect(p,'',p.c,220);if(dist<=220)hurt(p,q,15);break
+case 16:p.armor=1;break
+case 17:p.vx=nx*630;p.vy=ny*630;p.a=Math.atan2(ny,nx);p.buff=2;p.bonus=1;break
+case 18:effect(p,'','#cb8816',610);hurt(p,q,9);if(p.hp)p.hp=Math.min(100,p.hp+4);break
+case 19:p.dir*=-1;p.buff=3;break
+case 20:p.armor=8;q.slow=Math.max(q.slow,1);break
+case 21:p.len+=12;p.bonus=1;break
+case 22:p.armor=6;effect(p,'','#ce902c',260);if(dist<=260)hurt(p,q,10);break
+case 23:p.buff=3.2;p.vx=nx*510;p.vy=ny*510;break}}
+function step(dt){
+t=Math.min(45,t+dt);updateEnv();shake=Math.max(0,shake-dt*25)
+fx=fx.filter(e=>(e.age+=dt)<.6)
+for(let p of fighters){
+let q=fighters[1-p.j],dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy)||1,nx=dx/d,ny=dy/d
+for(let k of ['lock','slow','stop','buff'])p[k]=Math.max(0,p[k]-dt)
+if(p.warn&&(p.warn-=dt)<=0){p.warn=0;hurt(p,q,21);q.vx=nx*720;q.vy=ny*720;effect(p,'☢','#b24500',800);beep(105,.5);shake=9}
+if(p.stop)continue
+if($('power').checked&&(p.cd-=dt)<=0)skill(p,q,d,nx,ny)
+let f=dt*(p.slow?.5:1),pull=(d>180?760:195)+(q.buff&&q.i===15?380:0)
+let focus=Math.min(1,Math.max(0,(t-22)/15)),side=p.vy*nx-p.vx*ny
+let chase=pull*(env.id===6?1.35:1)+(env.active===2?1050:0)+focus*650+Math.max(0,t-p.last-2)*235
+let damp=side*(.68+focus*2)*f
+p.vx+=nx*chase*f+ny*damp;p.vy+=ny*chase*f-nx*damp
+let speed=Math.hypot(p.vx,p.vy)||1,m=1+((p.buff&&p.i===5?420:242)*(env.id===1?1.2:1)*(env.active===6?1.45:1)/speed-1)*f*3
+p.vx*=m;p.vy*=m;p.x+=p.vx*f;p.y+=p.vy*f
+p.a+=p.dir*f*4.8*(env.id===3?1.2:1)*(env.active===1?1.55:env.active===4?-1:1)*(p.buff&&p.i===0?1.85:p.buff&&p.i===15?1.1:p.buff&&p.i===19?1.8:1)
+p.trail.unshift([p.x,p.y]);p.trail.length=Math.min(20,p.trail.length)
+}
+let [a,b]=fighters,dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||.01,nx=dx/d,ny=dy/d
+if(d<70){let v=Math.max(0,(a.vx-b.vx)*nx+(a.vy-b.vy)*ny)+36
+for(let p of fighters){let h=p.j?1:-1;p.x+=h*nx*(70-d)/2;p.y+=h*ny*(70-d)/2;p.vx+=h*nx*v;p.vy+=h*ny*v}}
+for(let p of fighters){
+for(let k of ['x','y'])if(p[k]<36||p[k]>564){p['v'+k]=(p[k]<36?1:-1)*Math.abs(p['v'+k]);p[k]=Math.max(36,Math.min(564,p[k]))}
+let q=fighters[1-p.j];if(p.lock||p.stop)continue
+for(let z of p.buff&&p.i===1?[0,Math.PI]:[0]){
+let x=Math.cos(p.a+z),y=Math.sin(p.a+z),u=q.x-p.x,v=q.y-p.y,l=Math.max(36,Math.min(R+lengthOf(p),x*u+y*v))
+if(Math.hypot(u-x*l,v-y*l)<40){
+p.lock=.42;if(hurt(p,q,p.bonus||p.i===23&&p.buff?(p.i===17?14:18):10)){if(p.bonus)p.bonus--;p.last=t;p.hits++;let growth=env.id===4?14:8;p.len+=growth;let recoil=env.id===5?525:375;let angle=Math.atan2(v,u)+(rand()-.5)*.8;q.vx=recoil*Math.cos(angle);q.vy=recoil*Math.sin(angle);p.vx=-q.vx*.5;p.vy=-q.vy*.5;log(p.d[0]+' 명중 · 검 +'+growth)}break}}}
+shots=shots.filter(o=>{let x=o.q.x-o.x,y=o.q.y-o.y,d=Math.hypot(x,y)
+if(d<44){hurt(o.p,o.q,o.p.i===4?4:19);return false}
+if(o.p.i===4){o.vx+=(x/d*540-o.vx)*dt*8;o.vy+=(y/d*540-o.vy)*dt*8}
+o.x+=o.vx*dt;o.y+=o.vy*dt;return(o.life-=dt)>0})
+if(!a.hp||!b.hp||t>=45){
+let win=a.hp===b.hp?null:a.hp>b.hp?a:b;champ=win?win.d[0]+' 승리':'무승부'
+for(let p of fighters)stats[p.i][0]++
+if(win)stats[win.i][1]++
+record(win);set('end');log(champ);ranks();beep(1200,.4)}}
+function circle(x,y,r,c,w=0){C.beginPath();C.arc(x,y,r,0,tau);if(w){C.strokeStyle=c;C.lineWidth=w;C.stroke()}else{C.fillStyle=c;C.fill()}}
+function txt(s,x,y,c,size){C.fillStyle=c;C.textAlign='center';C.font='bold '+size+'px Arial,sans-serif';C.fillText(s,x,y)}
+const stadiums=new Map()
+function stadium(mini){
+ if(stadiums.has(mini))return stadiums.get(mini)
+ const image=document.createElement('canvas'),k=mini?1:2
+ image.width=image.height=680*k
+ const g=image.getContext('2d')
+ g.scale(k,k);g.translate(40,40)
+ let seed=9741
+ const noise=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
+ function rect(x,y,w,h,c){g.fillStyle=c;g.fillRect(x,y,w,h)}
+ function arc(r,c,w,a=0,b=tau){g.beginPath();g.arc(300,300,r,a,b);g.strokeStyle=c;g.lineWidth=w;g.stroke()}
+ function disk(x,y,r,c){g.beginPath();g.arc(x,y,r,0,tau);g.fillStyle=c;g.fill()}
+ function poly(points,c){g.beginPath();points.forEach(([x,y])=>g.lineTo(x,y));g.closePath();g.fillStyle=c;g.fill()}
+ function grad(a,colors){colors.forEach((c,i)=>a.addColorStop(i/(colors.length-1),c));return a}
+ function side(n){g.translate(300,300);g.rotate(n*Math.PI/2);g.translate(-300,-300)}
+ rect(-40,-40,680,680,'#112742')
+ for(let i=0;i<4;i++){
+ g.save();side(i)
+ for(let row=0;row<4;row++){
+ let y=-39+row*6
+ rect(-40,y,680,5,row%2?'#284361':'#223e5a')
+ for(let x=-33+row*3;x<637;x+=6){
+ if((x+50)%111<9)continue
+ const blue=i===3||i!==1&&(i===0?x<300:x>300),colors=blue?['#3288dc','#73dcff','#b1d4ed','#3377ad']:['#fd8d48','#ffcd87','#ffe7d8','#c95f32']
+ let c=colors[noise()*4|0],h=y+noise()*2
+ rect(x,h,4,3,c);disk(x+2,h+2,1.5,noise()<.5?'#152e50':'#f7d1ae')
+ }}
+ rect(-40,-15,680,17,'#0b2239')
+ for(let j=0;j<12;j++){
+ let x=2+j*50,blue=i===3||i!==1&&(i===0?j<6:j>=6)
+ rect(x,-13,46,9,'#345471')
+ rect(x+1,-12,44,6,blue?'#0075cf':'#e65c15')
+ rect(x+1,-11,44,3,blue?'#77eaff':'#ffd795')
+ rect(x,-3,46,2,'#9bb6ca')
+ }
+ for(let x of [60,473]){
+ rect(x-5,-34,77,18,'#102944');rect(x-3,-32,73,14,'#587088')
+ g.shadowBlur=10*k;g.shadowColor='#bafbff'
+ for(let j=0;j<11;j++){rect(x+j*6,-30,5,4,'#fff');rect(x+j*6,-25,5,4,'#dffbff')}
+ g.shadowBlur=0
+ }
+ poly([[-40,-40],[8,-40],[8,-21],[-21,8],[-40,8]],'#132a44')
+ poly([[-40,-40],[-2,-40],[-40,-2]],'#45617e')
+ for(let j=0;j<3;j++){let a=-34+j*8;poly([[a,-36],[a+4,-36],[-36,a+4],[-36,a]],'#c1d7e6')}
+ g.restore()
+ }
+ g.save();g.beginPath();g.roundRect(0,0,600,600,18);g.clip()
+ rect(0,0,600,600,grad(g.createLinearGradient(0,0,600,0),['#b7d9fa','#e3f3ff','#f7fbff','#fff6e9','#ffdab8']))
+ for(let y=-1;y<26;y++)for(let x=-1;x<24;x++){
+ let cx=x*28+14*(y&1),cy=y*24.25
+ g.beginPath()
+ for(let i=0;i<6;i++)g.lineTo(cx+Math.sin(i*tau/6)*15.78,cy+Math.cos(i*tau/6)*15.78)
+ g.closePath();g.fillStyle='rgba(255,255,255,'+(.08+noise()*.3)+')';g.fill()
+ g.strokeStyle='#37689e0c';g.lineWidth=.65;g.stroke()
+ }
+ for(let i of [0,2]){
+ g.save();side(i)
+ let tint=i?'#d66319':'#2270b9'
+ for(let sign of [-1,1]){
+ g.save();g.translate(300,300);g.scale(sign,1)
+ poly([[0,-300],[74,-300],[222,-150],[211,-130],[56,-284],[0,-284]],tint+'12')
+ poly([[100,-300],[117,-300],[255,-162],[248,-152]],tint+'21')
+ g.restore()
+ }
+ g.restore()
+ }
+ for(let i=0;i<2;i++){
+ let start=i?-.25:.25,c=i?'#d87425':'#236ec2'
+ for(let [r,w,alpha] of [[240,1,'50'],[230,6,'23'],[223,1.5,'65'],[145,1,'52'],[93,5,'34'],[84,1,'80']]){
+ arc(r,c+alpha,w,tau*start+.038,tau*(start+.5)-.038)}
+ for(let j=0;j<60;j++){
+ g.save();g.translate(300,300);g.rotate((start+j/120)*tau)
+ rect(243,-1,j%5?5:11,2,c+(j%5?'49':'88'));g.restore()
+ }
+ for(let n of [-1,1]){
+ let x=i?600:0
+ g.save();g.translate(x,300);g.scale(i?-1:1,n)
+ poly([[0,0],[0,142],[24,118],[24,65],[47,42],[47,0]],c+'22')
+ for(let j=0;j<3;j++){let a=10+j*9;poly([[a,0],[a-9,13],[a-5,13],[a+4,0]],c+'88')}
+ g.restore()
+ }
+ }
+ for(let j of [0,2]){
+ g.save();side(j)
+ rect(298,0,4,214,'#52739026')
+ for(let x of [90,510]){
+ let light=grad(g.createRadialGradient(x,0,0,x,0,168),['#ffffffdf','#ffffff45','#ffffff00'])
+ rect(x-168,0,336,168,light)
+ }
+ g.restore()
+ }
+ for(let j=0;j<4;j++){
+ g.save();side(j)
+ rect(0,0,600,24,grad(g.createLinearGradient(0,0,0,24),['#14396142','#1439610a','#14396100']))
+ g.restore()
+ }
+ g.restore()
+ g.beginPath();g.roundRect(1,1,598,598,17);g.strokeStyle='#ffffffdf';g.lineWidth=2;g.stroke()
+ for(let i of [0,2]){
+ g.save();side(i)
+ poly([[197,-40],[403,-40],[383,-15],[217,-15]],'#102840')
+ poly([[216,-18],[384,-18],[380,-15],[220,-15]],'#59efd1')
+ g.translate(300,-27);if(i)g.rotate(Math.PI);g.fillStyle='#fff';g.textAlign='center';g.font='italic 900 15px Arial,sans-serif';g.fillText('B L A D E   C U P',0,5)
+ g.restore()
+ }
+ stadiums.set(mini,image);return image
+}
+function arenaBase(){
+ let mini=C!==mainContext
+ C.save();C.translate(600*40/680,600*40/680);C.scale(600/680,600/680)
+ C.drawImage(stadium(mini),-40,-40,680,680)
+ C.beginPath();C.roundRect(0,0,600,600,18);C.clip()
+ let time=performance.now()/1000
+ if(!mini){
+ for(let j=0;j<2;j++){
+ C.save();C.translate(300,300);C.rotate(j*Math.PI+time*.24)
+ C.beginPath();C.arc(0,0,230,0,.29);C.lineWidth=4;C.strokeStyle='#ffffffd0';C.stroke();C.restore()
+ }}
+ if(state!=='ready'){
+ C.save();C.translate(300,300)
+ for(let i of [-1,1]){
+ C.save();C.rotate(.77*i);C.fillStyle='#3559831f';C.fillRect(-5,-52,10,100);C.fillRect(-20,23,40,7);C.restore()
+ }C.restore()
+ }
+ for(let p of fighters){
+ C.save();C.translate(p.x+3,p.y+10);C.scale(1,.74)
+ let sh=C.createRadialGradient(0,0,5,0,0,48);sh.addColorStop(0,'#10265170');sh.addColorStop(.7,'#10265136');sh.addColorStop(1,'#10265100');circle(0,0,48,sh);C.restore()
+ }
+}
+const mainContext=C
+function draw(){
+arenaBase();eventBorder();C.save();C.translate((rand()-.5)*shake,(rand()-.5)*shake)
+for(let p of fighters){
+p.trail.forEach(([x,y],k)=>circle(x,y,R-k*1.5,p.c+'0d'))
+if(p.warn){C.fillStyle='#ff431525';C.fillRect(0,0,600,600);txt('☢  핵 충격파  '+p.warn.toFixed(1),300,66,'#ad2b0b',24)}
+for(let z of p.buff&&p.i===1?[0,Math.PI]:[0]){
+C.save();C.translate(p.x,p.y);C.rotate(p.a+z);let l=R+lengthOf(p)
+C.beginPath();C.arc(0,0,l,0,-p.dir*.65,p.dir>0);C.lineTo(0,0);C.fillStyle=p.c+'22';C.fill()
+C.shadowBlur=8;C.shadowColor=p.c;C.fillStyle=p.c;C.beginPath();C.moveTo(40,-7);C.lineTo(l-20,-5);C.lineTo(l,0);C.lineTo(l-20,5);C.lineTo(40,7);C.fill();C.shadowBlur=0;C.fillStyle='#f6fcff';C.beginPath();C.moveTo(43,-5);C.lineTo(l-20,-3);C.lineTo(l-4,0);C.lineTo(43,0);C.fill()
+C.fillStyle='#283f5a';C.fillRect(38,-17,9,34);C.fillStyle='#ffcd5d';C.fillRect(40,-15,5,30);circle(42,0,7,'#253852');circle(42,0,4,'#ffe9ad');C.restore()}}
+for(let p of fighters){
+C.save();C.translate(p.x,p.y);C.shadowBlur=13;C.shadowColor=p.c;circle(0,0,37,p.c);C.shadowBlur=0;circle(0,0,35,'#091222')
+if(p.buff||p.armor||p.slow||p.stop||p.bonus)circle(0,0,42,p.stop||p.slow?'#00859e':'#e39a00',3)
+circle(0,0,33,'white');C.clip();C.drawImage(flags[p.i],-33,-33,66,66)
+let g=C.createRadialGradient(-12,-15,3,0,0,35);g.addColorStop(0,'#ffffff55');g.addColorStop(.5,'#ffffff00');g.addColorStop(1,'#00152c60');circle(0,0,34,g);C.restore()}
+for(let o of shots)circle(o.x,o.y,8,o.p.c)
+for(let e of fx){let u=e.age/.6;C.globalAlpha=1-u;circle(e.x,e.y,22+u*e.size,e.c,4*(1-u));for(let k=0;k<10;k++)circle(e.x+Math.cos(k*tau/10)*u*95,e.y+Math.sin(k*tau/10)*u*95,3,e.c);txt(e.s,Math.max(70,Math.min(530,e.x)),Math.max(28,e.y-40-u*50),e.c,22);C.globalAlpha=1}
+C.restore()
+if(state==='ready'){
+circle(300,300,57,'#142f4b');circle(300,300,51,'#75edd6',2)
+txt('VS',300,313,'#ffffff',38)
+txt('A R E N A    0 1',300,119,'#25486c',16)
+C.fillStyle='#f9fcffea';C.beginPath();C.roundRect(185,432,230,72,16);C.fill()
+txt(fighters.map(p=>'KOR IND PRK JPN USA BRA GER FRA CHN CAN RUS ITA SWE SUI TUR BAN GBR ESP ARG NED FIN VIE EGY THA'.split(' ')[p.i]).join('  vs  '),300,463,'#18365b',24);txt('100 HP    •    45 SEC',300,487,'#405f81',14)}
+if(state==='pause'||state==='end'){
+C.fillStyle='#f8fcffeb';C.beginPath();C.roundRect(75,224,450,152,24);C.fill()
+txt(state==='pause'?'일시 정지':champ,300,297,'#006c58',42);txt(fighters.map(p=>p.hp+' HP').join('   /   '),300,341,'#163353',20)}
+C.restore()}
+const multi=$('multi')
+let courts=[],schedule=[],round=0,phase='ready',carry=0,breakTime=0,inside=false
+function plan(n,first,second){
+ const ids=data.map((_,i)=>i).filter(i=>i!==first&&i!==second)
+ for(let i=ids.length-1;i>0;i--){let j=Math.floor(rand()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}
+ ids.unshift(first);ids.push(second)
+ return [Array.from({length:n},(_,k)=>[ids[k],ids[ids.length-1-k]])]
+}
+function setupMulti(){
+ schedule=plan(+$('mode').value,...picks)
+ round=0;phase='ready';buildRound()
+}
+function buildRound(){
+ carry=breakTime=0
+ const pairs=schedule[round],grid=$('courts')
+ grid.className='size'+pairs.length
+ grid.innerHTML=pairs.map(([a,b],k)=>'<div class=court><div class=score><span>'+nameOf(a)+'</span><small id=time'+k+'></small><span>'+nameOf(b)+'</span></div><div class=meters><i id=left'+k+'></i><i id=right'+k+'></i></div><canvas id=arena'+k+' width=420 height=420></canvas><div class=score><span id=lh'+k+'></span><b id=state'+k+'></b><span id=rh'+k+'></span></div><div class=arenaRule id=rule'+k+'></div></div>').join('')
+ courts=pairs.map((pair,k)=>{
+ let c=$('arena'+k).getContext('2d');c.setTransform(.7,0,0,.7,0,0)
+ let e=newEnv();return {env:e,C:c,fighters:pair.map((i,j)=>makeFighter(i,j,e)),t:0,shake:0,fx:[],shots:[],state:'run',champ:'',k}
+ })
+ runCourts(0);multiUI()
+}
+function multiUI(){
+ let done=courts.filter(x=>x.state==='end').length,locked=phase==='run'||phase==='pause'
+ $('progress').textContent=(schedule.length>1?(round+1)+'/'+schedule.length+' 라운드 · ':'')+(round*courts.length+done)+' / '+(schedule.length*courts.length)+'경기 종료'
+ $('mplay').textContent={ready:'▶ 동시 시작',run:'Ⅱ 일시 정지',pause:'▶ 계속하기',end:'↻ 다시 시작'}[phase]
+ $('mode').disabled=$('mix').disabled=locked
+ $('mhint').textContent=phase==='end'?'모든 경기 종료 · 통계에서 결과를 확인하세요.':done===courts.length?'다음 라운드 준비 중…':'첫 경기에는 선택한 두 나라가 출전합니다. 나머지 대진은 무작위로 정해집니다. 고유 기술 '+($('power').checked?'ON':'OFF')
+}
+function snapshot(){return {C,fighters,fx,shots,t,state,champ,shake,env}}
+function restore(m){({C,fighters,fx,shots,t,state,champ,shake,env}=m)}
+function runCourts(steps){
+ const main=snapshot()
+ inside=true
+ try{
+ for(let m of courts){
+ if(m.state==='end')continue
+ restore(m)
+ for(let i=0;i<steps&&state==='run';i++)step(1/120)
+ Object.assign(m,snapshot())
+ draw()
+ let k=m.k,[a,b]=fighters
+ $('rule'+k).textContent=rules[env.id][0]+(env.active?' · '+moments[env.active][0]:'')
+ $('time'+k).textContent=(45-t).toFixed(1)+'s'
+ $('lh'+k).textContent=a.hp+' HP';$('rh'+k).textContent=b.hp+' HP'
+ $('left'+k).style.transform='scaleX('+a.hp/100+')'
+ $('right'+k).style.transform='scaleX('+b.hp/100+')'
+ $('state'+k).textContent=state==='end'?champ:phase==='ready'?'대기':'VS'
+ }
+ }finally{restore(main);inside=false}
+}
+function multiFrame(dt){
+ if(phase!=='run')return
+ carry+=dt*(+$('mspeed').value)*120
+ let steps=Math.floor(carry);carry-=steps
+ if(steps)runCourts(steps)
+ if(courts.every(m=>m.state==='end')){
+ if(round+1===schedule.length)phase='end'
+ else if((breakTime+=dt)>1.4){round++;buildRound()}
+ }
+ multiUI()
+}
+$('openMulti').onclick=()=>{if(picks.includes(null))return;setupMulti();multi.showModal();multi.scrollTop=0}
+$('mix').onclick=$('mode').onchange=setupMulti
+$('mplay').onclick=()=>{
+ if(phase==='end'){phase='ready';round=0;buildRound()}
+ phase=phase==='run'?'pause':'run';for(let m of courts)if(m.state!=='end')$('state'+m.k).textContent=phase==='pause'?'일시 정지':'VS';multiUI()
+}
+$('mstats').onclick=()=>$('showStats').onclick()
+function leaveMulti(){
+ if((phase==='run'||phase==='pause')&&!confirm('동시 경기를 종료할까요? 끝난 경기만 통계에 남습니다.'))return
+ multi.close();courts=[];phase='ready'
+}
+$('mclose').onclick=leaveMulti
+multi.oncancel=e=>{e.preventDefault();leaveMulti()}
+
+let lastScene='',last=performance.now(),acc=0
+function frame(now){let dt=Math.min(.08,(now-last)/1000);last=now;if(multi.open||panel.open||inLobby){if(multi.open&&!panel.open)multiFrame(dt);requestAnimationFrame(frame);return}
+if(state==='run'){acc+=dt*rate;while(acc>=1/120&&state==='run'){step(1/120);acc-=1/120}hud();draw()}
+else{acc=0;if(lastScene!==state)draw();}
+lastScene=state;requestAnimationFrame(frame)}
+paintPicks();requestAnimationFrame(frame)
+</script></html>
